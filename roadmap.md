@@ -1,0 +1,3 @@
+- [x] Replace Vittaedu with Motilal Oswal in the partner list.
+- [ ] Add the four event photos to the gallery. Blocked until the user uploads them.
+- [x] Temporarily hide the client section and its navigation link.

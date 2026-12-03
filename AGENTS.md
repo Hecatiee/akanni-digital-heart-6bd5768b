@@ -1,0 +1,1 @@
+- Keep homepage sections as separate components so their order and temporary visibility can be changed without disturbing sibling sections.

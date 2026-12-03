@@ -21,7 +21,6 @@ const Navbar = () => {
   const navLinks = [
     { name: "About", id: "about", type: "scroll" },
     { name: "Our Services", id: "services", type: "scroll" },
-    { name: "Testimonials", id: "testimonials", type: "scroll" },
     { name: "Our Product", path: "/product", type: "navigate" },
     { name: "Internships", path: "/internships", type: "navigate" },
     { name: "Courses", path: "/courses", type: "navigate" },

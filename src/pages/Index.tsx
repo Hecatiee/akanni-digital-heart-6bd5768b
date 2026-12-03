@@ -5,7 +5,7 @@ import About from "@/components/About";
 import Services from "@/components/Services";
 import ProductTeaser from "@/components/ProductTeaser";
 import Projects from "@/components/Projects";
-import Testimonials from "@/components/Testimonials";
+import EventGallery from "@/components/EventGallery";
 import TrustedBy from "@/components/TrustedBy";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -29,9 +29,7 @@ const Index = () => {
       <Services />
       <ProductTeaser />
       <Projects />
-      <div id="testimonials">
-        <Testimonials />
-      </div>
+      <EventGallery />
       <TrustedBy />
       <Contact />
       <Footer />
