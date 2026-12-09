@@ -1,3 +1,3 @@
 - [x] Replace Vittaedu with Motilal Oswal in the partner list.
-- [ ] Add the four event photos to the gallery. Blocked until the user uploads them.
+- [x] Add the ten supplied photos across three featured stories and include the Nupur Risbood story without photos.
 - [x] Temporarily hide the client section and its navigation link.
