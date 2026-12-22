@@ -1,3 +1,3 @@
 - [x] Replace Vittaedu with Motilal Oswal in the partner list.
-- [x] Add the ten supplied photos across three featured stories and include the Nupur Risbood story without photos.
+- [ ] Show each featured story as a compact gallery card that opens into its photos and full description.
 - [x] Temporarily hide the client section and its navigation link.

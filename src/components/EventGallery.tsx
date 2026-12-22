@@ -1,6 +1,13 @@
 import { useState } from "react";
-import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ImagePlus } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import Reveal from "@/components/Reveal";
 import prajaktaPhoto1 from "@/assets/prajakta-01.webp.asset.json";
 import prajaktaPhoto2 from "@/assets/prajakta-02.webp.asset.json";
@@ -105,80 +112,95 @@ const stories: FeaturedStoryData[] = [
   },
 ];
 
-const FeaturedStory = ({ story }: { story: FeaturedStoryData }) => {
-  const [expanded, setExpanded] = useState(false);
-  const hasPhotos = Boolean(story.photos?.length);
+const FeaturedStory = ({ story }: { story: FeaturedStoryData }) => (
+  <Dialog>
+    <DialogTrigger asChild>
+      <button
+        type="button"
+        className="group flex h-full w-full flex-col border border-border/60 bg-card/45 text-left transition-colors hover:border-primary/50 hover:bg-card/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        {story.photos?.length ? (
+          <div className="grid w-full grid-cols-3 gap-px bg-border/50">
+            {story.photos.slice(0, 3).map((photo) => (
+              <div key={photo.src} className="aspect-[4/3] overflow-hidden bg-muted/50">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 border-b border-border/50 bg-gradient-to-br from-primary/10 via-card to-accent/10 text-center">
+            <ImagePlus aria-hidden="true" className="h-7 w-7 text-primary/80" strokeWidth={1.2} />
+            <span className="eyebrow">A story in progress</span>
+          </div>
+        )}
 
-  return (
-    <article
-      className={`grid gap-6 border-b border-border/50 py-8 sm:gap-8 sm:py-10 lg:gap-12 ${
-        hasPhotos ? "lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]" : "lg:grid-cols-1"
-      }`}
-    >
-      <div className={hasPhotos ? "" : "max-w-3xl"}>
+        <div className="flex flex-1 flex-col p-4 sm:p-5">
+          <p className="eyebrow">{story.category}</p>
+          <h3 className="mt-2 font-display text-2xl leading-tight text-foreground sm:text-3xl">
+            {story.title}
+          </h3>
+          <p className="mt-3 line-clamp-3 flex-1 font-body text-sm leading-relaxed text-muted-foreground">
+            {story.excerpt}
+          </p>
+          <span className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-primary">
+            Open story <span aria-hidden="true">↗</span>
+          </span>
+        </div>
+      </button>
+    </DialogTrigger>
+
+    <DialogContent className="max-h-[90vh] max-w-5xl overflow-y-auto rounded-none border-border/70 bg-background p-4 sm:p-7">
+      <DialogHeader className="pr-8 text-left">
         <p className="eyebrow">{story.category}</p>
-        <h3 className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-4xl">
+        <DialogTitle className="font-display text-3xl leading-tight sm:text-5xl">
           {story.title}
-        </h3>
-        <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-muted-foreground">
+        </DialogTitle>
+        <DialogDescription className="max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
           {story.excerpt}
-        </p>
+        </DialogDescription>
+      </DialogHeader>
 
-        <div
-          id={`${story.id}-full-story`}
-          hidden={!expanded}
-          className="mt-5 max-w-2xl space-y-4 font-body text-sm leading-relaxed text-foreground/80 sm:text-base"
-        >
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-8">
+        <div className="space-y-4 font-body text-sm leading-relaxed text-foreground/85 sm:text-base">
           {story.paragraphs.map((paragraph, index) => (
             <p key={`${story.id}-paragraph-${index}`}>{paragraph}</p>
           ))}
         </div>
 
-        <Button
-          type="button"
-          variant="ghost"
-          aria-expanded={expanded}
-          aria-controls={`${story.id}-full-story`}
-          onClick={() => setExpanded((value) => !value)}
-          className="mt-3 h-auto justify-start rounded-none px-0 py-2 text-primary hover:bg-transparent hover:text-primary/80"
-        >
-          {expanded ? "Show less" : "Read the story"}
-          {expanded ? <ChevronUp aria-hidden="true" /> : <ChevronDown aria-hidden="true" />}
-        </Button>
+        {story.photos?.length ? (
+          <div className="grid grid-cols-2 gap-2 self-start sm:gap-3">
+            {story.photos.map((photo) => (
+              <figure key={photo.src} className="overflow-hidden border border-border/50 bg-card/50">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="max-h-[55vh] w-full object-contain"
+                />
+                <figcaption className="border-t border-border/50 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+                  {photo.alt}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <div className="flex min-h-40 items-center justify-center border border-border/50 bg-card/40 px-6 text-center">
+            <p className="max-w-xs font-display text-2xl italic text-muted-foreground">
+              Photos for this story will be added soon.
+            </p>
+          </div>
+        )}
       </div>
-
-      {story.photos && (
-        <div className={`grid grid-cols-2 gap-2 sm:gap-3 ${story.photos.length === 3 ? "md:grid-cols-3" : ""}`}>
-          {story.photos.map((photo) => (
-            <a
-              key={photo.src}
-              href={photo.src}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Open full photo: ${photo.alt}`}
-              title="Open photo at full size"
-              className={`group relative grid aspect-[4/3] place-items-center overflow-hidden border border-border/50 bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                story.photos?.length === 3 ? "last:col-span-2 md:last:col-span-1" : ""
-              }`}
-            >
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-              <ArrowUpRight
-                aria-hidden="true"
-                className="absolute right-2 top-2 h-4 w-4 text-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
-              />
-            </a>
-          ))}
-        </div>
-      )}
-    </article>
-  );
-};
+    </DialogContent>
+  </Dialog>
+);
 
 const EventGallery = () => (
   <section id="featured" className="relative overflow-hidden border-t border-border/40 py-16 sm:py-20 md:py-28">
@@ -190,7 +212,7 @@ const EventGallery = () => (
         </h2>
       </Reveal>
 
-      <div className="border-t border-border/50">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
         {stories.map((story) => (
           <FeaturedStory key={story.id} story={story} />
         ))}
